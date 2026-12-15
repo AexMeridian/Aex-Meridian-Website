@@ -230,22 +230,6 @@ const concepts = [
       </div>
     </div>
 
-    <section class="section wwd-chat seam" id="wwd-chat">
-      <div class="container">
-        <div class="chat-placeholder" data-reveal>
-          <p class="eyebrow">Try it</p>
-          <h2 class="chat-placeholder-title">Ask the agent about Aex Meridian</h2>
-          <p class="chat-placeholder-body">
-            The plan is a live chat agent right here, trained on this page's own
-            content, answering questions about the product by being the product.
-            It isn't wired up yet — flagging it rather than faking it with a static
-            mockup.
-          </p>
-          <p class="chat-placeholder-flag"><!-- PLACEHOLDER: real chat widget, needs a backend + API key not yet in this project --></p>
-        </div>
-      </div>
-    </section>
-
     <section class="section wwd-agents seam mode-glow" id="wwd-agents">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -715,39 +699,6 @@ const concepts = [
   .wwd-index-row:focus-visible .wwd-index-arrow {
     transform: translateY(3px);
     color: var(--color-amber);
-  }
-
-  /* Chat placeholder — dashed border deliberately reads as "not finished"
-     rather than dressing up an empty feature as a real one. */
-  .wwd-chat {
-    padding: var(--space-4) 0;
-  }
-
-  .chat-placeholder {
-    max-width: 640px;
-    padding: var(--space-4);
-    border: 1px dashed rgba(242, 242, 242, 0.28);
-    border-radius: var(--radius-md);
-  }
-
-  .chat-placeholder-title {
-    margin-top: var(--space-1);
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--color-ivory);
-  }
-
-  .chat-placeholder-body {
-    margin-top: var(--space-2);
-    font-size: 14px;
-    line-height: 1.65;
-    color: var(--color-muted);
-  }
-
-  .chat-placeholder-flag {
-    display: none;
   }
 
   .section-title {
