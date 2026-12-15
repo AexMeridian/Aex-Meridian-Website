@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Colour options</title><style>
+*{box-sizing:border-box;margin:0} body{font:14px system-ui,sans-serif;background:#222429;color:#fff;height:100vh;display:flex;flex-direction:column}
+nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 10px} b{width:140px;font-weight:500;opacity:.7}
+button{font:inherit;background:none;color:#fff;border:1px solid #555;border-radius:6px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#000} iframe{flex:1;border:0;width:100%}</style></head><body>
+<nav><b>Compare with</b><button data-src="0.html" aria-pressed="true">Current site</button></nav>
+<nav><b>Hero animation</b><button data-src="1.html" aria-pressed="false">1. Midnight Navy</button><button data-src="2.html" aria-pressed="false">2. Slate and Ice</button><button data-src="3.html" aria-pressed="false">3. Charcoal Sage</button><button data-src="4.html" aria-pressed="false">4. Espresso Sand</button><button data-src="5.html" aria-pressed="false">5. Soft Graphite</button></nav>
+<nav><b>Still hero</b><button data-src="6.html" aria-pressed="false">6. Ink Navy</button><button data-src="7.html" aria-pressed="false">7. Plum Dusk</button><button data-src="8.html" aria-pressed="false">8. Deep Forest</button><button data-src="9.html" aria-pressed="false">9. Oxford Gold</button><button data-src="10.html" aria-pressed="false">10. Silver</button></nav>
+<iframe id="v" src="0.html" title="Selected option"></iframe>
+<script>const all=document.querySelectorAll('button');all.forEach(b=>b.onclick=()=>{all.forEach(o=>o.setAttribute('aria-pressed',o===b));document.getElementById('v').src=b.dataset.src})</script>
+</body></html>

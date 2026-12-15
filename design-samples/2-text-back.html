@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 2: Text Back</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --ink:#0d1321; --paper:#f3f5f9; --card:#fff; --blue:#1c56f0; --green:#0f7d46; --grey:#e3e7ef; }
+body { font: 17px/1.55 Figtree, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-block; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; padding: 14px 26px; border-radius: 999px; white-space: nowrap; }
+.hero { min-height: max(100vh, 720px); color: #fff; display: flex; align-items: center; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(3,6,14,.8), rgba(3,6,14,.2) 70%); }
+nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px,5vw,64px); font-weight: 800; font-size: 19px; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; padding: 104px 0 56px; }
+h1 { font-size: clamp(2.8rem, 6vw, 5.2rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 800; }
+.lede { margin: 22px 0 28px; max-width: 42ch; font-size: 19px; }
+.phone { background: var(--card); color: var(--ink); border-radius: 36px; padding: 22px 18px 20px; box-shadow: 0 40px 90px rgba(0,0,0,.55); }
+.phone h2 { font-size: 15px; text-align: center; padding-bottom: 12px; border-bottom: 1px solid var(--grey); margin-bottom: 14px; }
+.missed { text-align: center; color: #c22b2b; font-size: 14px; font-weight: 700; margin-bottom: 14px; }
+.b { max-width: 84%; padding: 11px 15px; border-radius: 20px; margin-top: 8px; width: fit-content; }
+.them { background: var(--grey); border-bottom-left-radius: 6px; }
+.us { background: var(--blue); color: #fff; margin-left: auto; border-bottom-right-radius: 6px; }
+.note { font-size: 13px; text-align: center; margin-top: 14px; color: #5b6475; }
+.thread { padding: 112px 0 40px; width: min(760px, 100% - 40px); margin-inline: auto; }
+.thread > h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.03em; line-height: 1.08; margin-bottom: 12px; }
+.q { margin: 64px 0 12px auto; width: fit-content; max-width: 80%; background: var(--blue); color: #fff; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 500; padding: 14px 24px; border-radius: 28px 28px 8px 28px; }
+.a { background: var(--card); border-radius: 28px 28px 28px 8px; padding: 28px clamp(20px,4vw,36px); width: min(660px, 94%); }
+.a .big { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; margin-bottom: 10px; }
+.a .yes { color: var(--green); }
+.a li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--grey); }
+.a li:last-child { border: 0; }
+.a li b { text-align: right; }
+.who { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.who img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.end { margin-top: 80px; background: var(--ink); color: #fff; padding: 96px 0; text-align: center; }
+.end h2 { font-size: clamp(2rem, 4.6vw, 3.6rem); letter-spacing: -.03em; line-height: 1.1; margin-bottom: 28px; }
+.end p { margin-top: 20px; }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } nav .btn { display: none; } .shade { background: rgba(3,6,14,.6); } }
+</style>
+</head>
+<body>
+<header class="hero" data-hero>
+  <div class="hv"></div><div class="shade"></div>
+  <nav><span>Aex Meridian</span><a class="btn" href="#demo">Get your free demo</a></nav>
+  <div class="wrap">
+    <div>
+      <h1>Every call, text and message gets answered.</h1>
+      <p class="lede">AI agents for small businesses, and the websites they run from. You see yours working before you pay a dollar.</p>
+      <a class="btn" href="#demo">Get your free demo</a>
+    </div>
+    <div class="phone" aria-label="Example text-back conversation">
+      <h2>Your business</h2>
+      <p class="missed">Missed call, 12:15 pm</p>
+      <p class="b us">Sorry we missed you! What can we help with?</p>
+      <p class="b them">Kitchen sink is backing up. Can someone come today?</p>
+      <p class="b us">We can. Is 3:30 or 5:00 better?</p>
+      <p class="b them">3:30 please</p>
+      <p class="b us">Booked for 3:30. What's the address?</p>
+      <p class="note">An example of the missed-call text-back</p>
+    </div>
+  </div>
+</header>
+
+<main class="thread">
+  <h2>Ask us what you'd ask on the phone.</h2>
+  <p>Straight answers, no sales call.</p>
+
+  <p class="q">What does a website cost?</p>
+  <div class="a"><p class="big">$500</p><p>Then $35 a month. Up to 5 pages, contact form, basic SEO, Google Business Profile, hosting and 20 minutes of edits every month. No tiers and no quotes.</p></div>
+
+  <p class="q">And the agents?</p>
+  <div class="a"><ul>
+    <li><span>AI Voice Receptionist</span><b>$300–$450/mo</b></li>
+    <li><span>Speed-to-Lead Agent</span><b>$200–$350/mo</b></li>
+    <li><span>Website Chat Agent</span><b>$150–$250/mo</b></li>
+  </ul><p>Each is $500 to set up. The monthly depends on your call and lead volume.</p></div>
+
+  <p class="q">Do I have to pay before I see it?</p>
+  <div class="a"><p class="big yes">No.</p><p>I build a working version first. If you don't want it, you owe nothing. Care is month to month.</p></div>
+
+  <p class="q">Why not hire an agency, or do it myself?</p>
+  <div class="a"><ul>
+    <li><span>Do it yourself</span><b>$0 and your weekends</b></li>
+    <li><span>A web agency</span><b>$2,000–$10,000+, weeks to months</b></li>
+    <li><span>Aex Meridian</span><b>$500, live in days</b></li>
+  </ul></div>
+
+  <p class="q">Who picks up when something breaks?</p>
+  <div class="a"><div class="who"><img src="../public/images/founder.jpg" alt="Caleb Aex"><p><b>Caleb Aex, founder</b><br>Spokane, WA</p></div><p>Me, the same day. I'm the person who built it, so there are no account managers and no ticket queue.</p></div>
+</main>
+
+<section class="end" id="demo"><div class="wrap">
+  <h2>Text me what your business does.<br>I'll build you something to look at.</h2>
+  <a class="btn" href="sms:+17205951706">Text 720-595-1706</a>
+  <p><a href="mailto:CEO@AexMeridian.com">or email CEO@AexMeridian.com</a></p>
+</div></section>
+<script src="hero.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aex Meridian redesign, round two</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:15px system-ui,sans-serif;background:#1a1c20;color:#fff;height:100vh;display:flex;flex-direction:column}
+nav{display:flex;gap:8px;padding:10px;flex-wrap:wrap}
+button{font:inherit;display:flex;align-items:center;gap:9px;min-height:40px;background:none;color:#fff;border:1px solid #555;border-radius:6px;padding:8px 14px;cursor:pointer}
+button i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px rgba(128,128,128,.6)}
+button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+iframe{flex:1;border:0;width:100%}
+</style>
+</head>
+<body>
+<nav aria-label="Design options">
+  <button data-src="1.html" aria-pressed="true" style="--a:#0d4236;--b:#f6bc35"><i></i>1. Enamel Sign</button>
+  <button data-src="2.html" aria-pressed="false" style="--a:#00696e;--b:#ff5c9d"><i></i>2. Two-Ink Press</button>
+  <button data-src="3.html" aria-pressed="false" style="--a:#5a3fb4;--b:#ffc3a1"><i></i>3. Lilac City</button>
+  <button data-src="4.html" aria-pressed="false" style="--a:#1d2d47;--b:#d8bf93"><i></i>4. Duck and Denim</button>
+  <button data-src="5.html" aria-pressed="false" style="--a:#4a0f22;--b:#a9e0d2"><i></i>5. Lacquer and Pearl</button>
+</nav>
+<iframe id="view" src="1.html" title="Selected design"></iframe>
+<script>
+  var buttons = document.querySelectorAll('button');
+  buttons.forEach(function (b) {
+    b.onclick = function () {
+      buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+      document.getElementById('view').src = b.dataset.src;
+    };
+  });
+</script>
+</body>
+</html>

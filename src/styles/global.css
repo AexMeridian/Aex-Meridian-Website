@@ -61,7 +61,7 @@
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
   /* Reserved for numerals and data specifically — prices, stats, technical
      labels — so figures read as engineered/precise rather than borrowing
      the editorial serif's warmth. A third type role, not a swap for
@@ -617,7 +617,7 @@ html {
 }
 
 /* Was redeclared per-page with drift (16px on one page, 17px elsewhere) —
-   consolidated here as the one shared rule. font-weight: 500 (Inter is
+   consolidated here as the one shared rule. font-weight: 500 (Figtree is
    already loaded at that weight) gives the page's most load-bearing
    secondary sentence more built substance than default-400 gray. */
 .section-subtext {

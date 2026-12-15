@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 3: Posted Price</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --blue:#1d2fd6; --black:#07070a; --white:#fff; --yellow:#ffd60a; }
+body { font: 18px/1.5 Archivo, system-ui, sans-serif; background: var(--blue); color: var(--white); }
+h1, h2, .num { font-stretch: 62%; font-weight: 900; line-height: .86; letter-spacing: -.005em; }
+.pad { padding-inline: clamp(20px, 4vw, 56px); }
+.btn { display: inline-block; background: var(--yellow); color: var(--black); font-weight: 800; text-decoration: none; padding: 16px 28px; white-space: nowrap; }
+.hero { min-height: max(100vh, 700px); display: flex; flex-direction: column; justify-content: flex-end; }
+nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding-block: 18px; font-stretch: 125%; font-weight: 800; }
+h1 { position: relative; font-size: clamp(5rem, 17vw, 16rem); text-shadow: 0 6px 40px rgba(0,0,0,.6); padding-bottom: 24px; }
+.board { position: relative; background: var(--yellow); color: var(--black); display: grid; grid-template-columns: repeat(4, 1fr); }
+.board div { padding-block: 20px; padding-inline: clamp(16px, 2vw, 32px); border-left: 3px solid var(--black); }
+.board div:first-child { border: 0; }
+.board p { font-size: 15px; font-weight: 700; }
+.board .num { font-size: clamp(2.6rem, 5vw, 4.6rem); margin: 6px 0; }
+h2 { font-size: clamp(4rem, 11vw, 10rem); }
+.sec { padding-block: 104px; }
+.sec .body { max-width: 52ch; margin-top: 24px; font-size: 21px; }
+.zero { background: var(--white); color: var(--black); display: grid; grid-template-columns: auto 1fr; gap: clamp(24px, 6vw, 96px); align-items: center; }
+.zero .num { font-size: clamp(14rem, 40vw, 36rem); line-height: .75; color: var(--blue); }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; border-top: 4px solid var(--white); padding-block: 28px; }
+.row h3 { font-size: clamp(1.5rem, 3vw, 2.4rem); font-stretch: 112%; font-weight: 800; line-height: 1.1; }
+.row p { max-width: 56ch; margin-top: 8px; }
+.row .num { font-size: clamp(3rem, 8vw, 7rem); white-space: nowrap; }
+.row .num small { display: block; font-size: 18px; font-stretch: 100%; font-weight: 600; text-align: right; margin-top: 12px; }
+.vs { background: var(--black); }
+.bars { margin-top: 56px; display: grid; gap: 28px; }
+.bar b { display: block; font-stretch: 62%; font-weight: 900; font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; }
+.bar i { display: block; height: 34px; background: var(--white); margin: 8px 0; }
+.bar.us i { background: var(--yellow); }
+.bar.us b { color: var(--yellow); }
+.end { background: var(--yellow); color: var(--black); }
+.end .btn { background: var(--black); color: var(--white); margin-top: 32px; }
+.end p a { font-weight: 800; }
+@media (max-width: 860px) {
+  .board { grid-template-columns: 1fr 1fr; }
+  .board div:nth-child(3) { border-left: 0; }
+  .board div:nth-child(n+3) { border-top: 3px solid var(--black); }
+  .zero { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+  .row .num small { text-align: left; }
+  .row .num { font-size: 4rem; white-space: normal; }
+  nav .btn { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="hero" data-hero>
+  <div class="hv"></div>
+  <nav class="pad"><span>Aex Meridian</span><a class="btn" href="#demo">Get your free demo</a></nav>
+  <h1 class="pad">The price is<br>on the page.</h1>
+  <div class="board">
+    <div><p>Website</p><p class="num">$500</p><p>then $35 a month</p></div>
+    <div><p>Voice Receptionist</p><p class="num">$500</p><p>then $300–$450 a month</p></div>
+    <div><p>Speed-to-Lead Agent</p><p class="num">$500</p><p>then $200–$350 a month</p></div>
+    <div><p>Website Chat Agent</p><p class="num">$500</p><p>then $150–$250 a month</p></div>
+  </div>
+</header>
+
+<section class="sec zero pad">
+  <p class="num">$0</p>
+  <div><h2>until you've seen it work.</h2><p class="body">I build a working version of your site, or an agent trained on your business, before you commit. If it isn't worth it, you owe nothing.</p></div>
+</section>
+
+<section class="sec pad">
+  <h2>What the money does.</h2>
+  <p class="body">No tiers to decode and no call to get a number.</p>
+  <div style="margin-top:56px">
+    <div class="row"><div><h3>AI Voice Receptionist</h3><p>Answers around the clock, books into your calendar, texts back missed calls within seconds.</p></div><p class="num">$300–$450<small>a month, by call volume</small></p></div>
+    <div class="row"><div><h3>Speed-to-Lead Agent</h3><p>Texts or emails a new lead back, asks a couple of questions and follows up until they reply.</p></div><p class="num">$200–$350<small>a month, by lead volume</small></p></div>
+    <div class="row"><div><h3>Website Chat Agent</h3><p>Answers visitors from your own content and sends you the hot ones.</p></div><p class="num">$150–$250<small>a month, by traffic</small></p></div>
+    <div class="row"><div><h3>Website</h3><p>Up to 5 pages, hosting, SSL, backups and 20 minutes of edits a month.</p></div><p class="num">$35<small>a month, flat</small></p></div>
+  </div>
+</section>
+
+<section class="sec vs pad">
+  <h2>Cost to launch a site.</h2>
+  <div class="bars">
+    <div class="bar"><b>$2,000–$10,000+</b><i style="width:100%"></i><span>A web agency. Weeks to months.</span></div>
+    <div class="bar us"><b>$500</b><i style="width:5%"></i><span>Aex Meridian. Days.</span></div>
+    <div class="bar"><b>$0</b><i style="width:4px"></i><span>Build it yourself. Costs your time, and you're the support line.</span></div>
+  </div>
+</section>
+
+<section class="sec end pad" id="demo">
+  <h2>One person.<br>Same day.</h2>
+  <p class="body">Caleb Aex builds it and answers when you call. Spokane, WA.</p>
+  <a class="btn" href="tel:+17205951706">Call 720-595-1706</a>
+  <p class="body"><a href="mailto:CEO@AexMeridian.com">CEO@AexMeridian.com</a></p>
+</section>
+<script src="hero.js"></script>
+</body>
+</html>

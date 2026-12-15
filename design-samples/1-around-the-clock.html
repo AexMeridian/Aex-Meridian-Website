@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 1: Around the Clock</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --night:#07132a; --dusk:#24406e; --day:#e9f1fb; --sky:#7cbcff; --porch:#ffb547; }
+body { font: 17px/1.55 "Bricolage Grotesque", system-ui, sans-serif; background: var(--night); color: var(--day); }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px clamp(24px,5vw,64px); }
+nav b { font-size: 19px; }
+.btn { display: inline-block; background: var(--porch); color: #1c1200; font-weight: 700; text-decoration: none; padding: 14px 24px; border-radius: 8px; white-space: nowrap; }
+.hero { min-height: max(100vh, 680px); display: flex; flex-direction: column; justify-content: flex-end; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 40%, rgba(7,19,42,.82) 75%, var(--night)); }
+.hero .wrap { position: relative; padding-bottom: 40px; }
+h1 { font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: 1; letter-spacing: -.035em; max-width: 17ch; font-weight: 700; }
+.lede { max-width: 46ch; margin: 20px 0 24px; font-size: 19px; }
+.clockbar { margin-top: 44px; }
+.hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; height: 54px; }
+.hours i { background: var(--sky); border-radius: 3px; }
+.hours i.you { background: transparent; border: 1px solid rgba(233,241,251,.45); }
+.scale { display: flex; justify-content: space-between; font-size: 13px; margin-top: 8px; opacity: .8; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 14px; font-size: 15px; }
+.key span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; background: var(--sky); border-radius: 2px; }
+.key span.you::before { background: none; border: 1px solid var(--day); }
+h2 { font-size: clamp(2rem, 4.2vw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; }
+.day { list-style: none; }
+.slot { padding: 56px 0; }
+.slot .wrap { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,6fr); gap: 32px; align-items: start; }
+.slot time { font-size: clamp(3rem, 8vw, 7rem); line-height: .9; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.slot h3 { font-size: 26px; margin-bottom: 8px; }
+.slot p { max-width: 50ch; }
+.t1 { background: #16305a; } .t2 { background: var(--day); color: var(--night); } .t3 { background: #f6c27a; color: #2a1800; } .t4 { background: var(--dusk); } .t5 { background: var(--night); }
+.intro { padding: 112px 0 48px; }
+.intro p { margin-top: 16px; max-width: 56ch; opacity: .85; }
+.prices { padding: 112px 0; }
+.prices td, .prices th { padding: 20px 12px 20px 0; border-bottom: 1px solid rgba(233,241,251,.18); }
+.prices td { font-size: 22px; font-variant-numeric: tabular-nums; }
+.prices th { font-size: 22px; font-weight: 500; }
+.prices th small, .prices thead th { display: block; font-size: 15px; opacity: .7; font-weight: 400; }
+.prices thead th { display: table-cell; }
+.end { background: var(--day); color: var(--night); padding: 104px 0; }
+.end .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: end; }
+.end a.tel { display: block; margin-top: 16px; font-weight: 500; }
+@media (max-width: 720px) {
+  nav .btn { display: none; }
+  .slot .wrap, .end .wrap { grid-template-columns: 1fr; gap: 16px; }
+  .hours { gap: 1px; height: 40px; }
+  .prices th, .prices td { display: block; border: 0; padding: 4px 0; }
+  .prices thead { display: none; }
+  .prices tr { display: block; padding: 20px 0; border-bottom: 1px solid rgba(233,241,251,.18); }
+}
+</style>
+</head>
+<body>
+<header class="hero" data-hero>
+  <div class="hv"></div><div class="shade"></div>
+  <nav><b>Aex Meridian</b><a class="btn" href="#demo">Get your free demo</a></nav>
+  <div class="wrap">
+    <h1>When they call at 9:40&nbsp;pm, somebody answers.</h1>
+    <p class="lede">AI agents that pick up, text back and follow up, plus the website they run from. You see it working before you pay.</p>
+    <a class="btn" href="#demo">Get your free demo</a>
+    <div class="clockbar">
+      <div class="hours" id="hours" aria-hidden="true"></div>
+      <div class="scale"><span>midnight</span><span>6 am</span><span>noon</span><span>6 pm</span><span>midnight</span></div>
+      <div class="key"><span class="you">A 9-to-5 covers 8 of the day's 24 hours</span><span>The agent covers the rest, and picks up when you can't</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="intro"><div class="wrap">
+  <h2>One day with an agent on the line</h2>
+  <p>An example day for a plumbing business, to show which agent does what. It is not a real client log.</p>
+</div></section>
+<ol class="day">
+  <li class="slot t1"><div class="wrap"><time>6:50 am</time><div><h3>A water heater quits before you're up.</h3><p>The Voice Receptionist answers, takes the address and books the visit into your calendar.</p></div></div></li>
+  <li class="slot t2"><div class="wrap"><time>12:15 pm</time><div><h3>You're under a sink and miss a call.</h3><p>The caller gets a text back within seconds, so they stop dialing the next plumber.</p></div></div></li>
+  <li class="slot t3"><div class="wrap"><time>5:35 pm</time><div><h3>An ad lead fills out your form.</h3><p>Speed-to-Lead texts them, asks two qualifying questions, offers a booking link and follows up until they reply.</p></div></div></li>
+  <li class="slot t4"><div class="wrap"><time>9:40 pm</time><div><h3>Someone is reading your site on the couch.</h3><p>The Website Chat Agent answers from your own content, gets their number and flags the hot ones to you.</p></div></div></li>
+  <li class="slot t5"><div class="wrap"><time>2:10 am</time><div><h3>You're asleep.</h3><p>The call is still answered, and the summary and transcript are waiting with your coffee.</p></div></div></li>
+</ol>
+
+<section class="prices"><div class="wrap">
+  <h2>What each shift costs</h2>
+  <table>
+    <thead><tr><th scope="col">What you get</th><th scope="col">Setup</th><th scope="col">Monthly</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">AI Voice Receptionist<small>Answers, books, texts back</small></th><td>$500</td><td>$300–$450</td></tr>
+      <tr><th scope="row">Speed-to-Lead Agent<small>Replies to new leads in minutes</small></th><td>$500</td><td>$200–$350</td></tr>
+      <tr><th scope="row">Website Chat Agent<small>Qualifies visitors on your site</small></th><td>$500</td><td>$150–$250</td></tr>
+      <tr><th scope="row">The website<small>Up to 5 pages, hosting and care</small></th><td>$500</td><td>$35</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="end" id="demo"><div class="wrap">
+  <div><h2>See it answer before you pay a dollar.</h2></div>
+  <div><p>I build a working version for your business first. If it isn't worth it, you owe nothing. Month to month after that.</p>
+    <a class="tel" href="tel:+17205951706">Call or text Caleb, 720-595-1706</a>
+    <a class="tel" href="mailto:CEO@AexMeridian.com">CEO@AexMeridian.com</a></div>
+</div></section>
+
+<script>
+  for (var h = 0; h < 24; h++) {
+    var i = document.createElement('i');
+    if (h >= 9 && h < 17) i.className = 'you';
+    document.getElementById('hours').appendChild(i);
+  }
+</script>
+<script src="hero.js"></script>
+</body>
+</html>

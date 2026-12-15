@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 5: Your Light</title>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* --light is the hue the visitor picks by clicking the hero; hero.js sets it */
+@property --light { syntax: "<number>"; inherits: true; initial-value: 214; }
+:root { --glow: hsl(var(--light) 95% 72%); --white:#f4f7ff; --haze:#9aa4bb; transition: --light .8s ease; }
+body { font: 18px/1.6 Urbanist, system-ui, sans-serif; background: #000; color: var(--white); text-align: center; }
+h1, h2, .fig { font-weight: 200; letter-spacing: -.02em; line-height: 1.05; }
+.btn { display: inline-block; border: 1px solid var(--glow); color: var(--white); text-decoration: none; font-weight: 600; padding: 14px 32px; border-radius: 999px; box-shadow: 0 0 28px hsl(var(--light) 95% 60% / .45); white-space: nowrap; }
+nav { position: absolute; inset: 0 0 auto; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px,5vw,64px); font-weight: 600; letter-spacing: .04em; }
+/* The headline sits above the footage's horizon, the offer below it */
+.hero { height: max(100vh, 700px); }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 55%, rgba(0,0,0,.55) 75%, #000); }
+h1 { position: absolute; bottom: 52%; left: 20px; right: 20px; margin-bottom: 20px; font-size: clamp(2.6rem, 7.2vw, 7rem); }
+.below { position: absolute; top: 60%; left: 20px; right: 20px; display: grid; justify-items: center; gap: 18px; }
+.below p { max-width: 46ch; }
+.horizon { height: 1px; background: linear-gradient(90deg, transparent, var(--glow) 35%, #fff 50%, var(--glow) 65%, transparent); box-shadow: 0 0 34px 3px hsl(var(--light) 95% 60% / .65); }
+.pair { padding: 0 20px; min-height: 62vh; display: grid; grid-template-rows: 1fr auto 1fr; }
+.pair .up { align-self: end; padding: 64px 0 40px; }
+.pair .down { align-self: start; padding: 40px 0 64px; }
+.pair h2 { font-size: clamp(2.4rem, 5.6vw, 5.2rem); }
+.pair .up h2 { color: var(--haze); }
+.pair .down p { max-width: 50ch; margin: 18px auto 0; }
+.fig { font-size: clamp(3.4rem, 10vw, 9rem); }
+.tier { padding: 88px 20px 56px; }
+.tier h3 { font-weight: 400; font-size: 26px; }
+.tier p { color: var(--haze); max-width: 52ch; margin: 4px auto 0; }
+.tier + .horizon { margin-inline: auto; }
+.vs { padding: 128px 20px; }
+.vs h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); margin-bottom: 48px; }
+.vs table { max-width: 900px; margin-inline: auto; }
+.vs th, .vs td { text-align: center; padding: 18px 10px; border-bottom: 1px solid rgba(154,164,187,.25); }
+.vs th { font-weight: 400; color: var(--haze); }
+.vs .us { color: var(--white); background: hsl(var(--light) 90% 60% / .13); font-weight: 600; }
+.end { padding: 112px 20px 144px; }
+.end h2 { font-size: clamp(2.6rem, 6.4vw, 6rem); margin-bottom: 32px; }
+.end p { margin-top: 28px; color: var(--haze); }
+@media (max-width: 700px) { nav .btn { display: none; } .vs th, .vs td { font-size: 13px; padding: 12px 4px; } }
+</style>
+</head>
+<body>
+<header class="hero" data-hero>
+  <div class="hv"></div><div class="shade"></div>
+  <nav><span>Aex Meridian</span><a class="btn" href="#demo">Get your free demo</a></nav>
+  <h1>Nothing goes unanswered.</h1>
+  <div class="below">
+    <p>AI agents for every call, text and message, and the websites they run from. You see yours working before you pay.</p>
+    <a class="btn" href="#demo">Get your free demo</a>
+    <span class="hint">Click the sky to change the light across the whole site</span>
+  </div>
+</header>
+
+<section class="pair">
+  <div class="up"><h2>A call rings out.</h2></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="down"><h2>A text is back in seconds.</h2><p>The caller hears from your business before they've dialed anyone else.</p></div>
+</section>
+<section class="pair">
+  <div class="up"><h2>A lead fills out a form.</h2></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="down"><h2>The follow-up is already running.</h2><p>Questions asked, booking link offered, and another nudge until they reply.</p></div>
+</section>
+
+<section aria-label="Pricing">
+  <div class="tier"><h3>AI Voice Receptionist</h3><p class="fig">$300–$450</p><p>a month, $500 setup</p></div><div class="horizon" style="width:100%"></div>
+  <div class="tier"><h3>Speed-to-Lead Agent</h3><p class="fig">$200–$350</p><p>a month, $500 setup</p></div><div class="horizon" style="width:76%"></div>
+  <div class="tier"><h3>Website Chat Agent</h3><p class="fig">$150–$250</p><p>a month, $500 setup</p></div><div class="horizon" style="width:54%"></div>
+  <div class="tier"><h3>The website</h3><p class="fig">$35</p><p>a month, $500 setup. Up to 5 pages, hosting and 20 minutes of edits.</p></div><div class="horizon" style="width:24%"></div>
+</section>
+
+<section class="vs">
+  <h2>The other ways to get there</h2>
+  <table>
+    <thead><tr><th></th><th scope="col">Yourself</th><th scope="col">Web agency</th><th scope="col" class="us">Aex Meridian</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">To launch</th><td>$0 and your time</td><td>$2,000–$10,000+</td><td class="us">$500</td></tr>
+      <tr><th scope="row">How long</th><td>Weeks to months</td><td>Weeks to months</td><td class="us">Days</td></tr>
+      <tr><th scope="row">When it breaks</th><td>You fix it</td><td>Depends on contract</td><td class="us">One person, same day</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="horizon"></div>
+<section class="end" id="demo">
+  <h2>See it first. Pay after.</h2>
+  <a class="btn" href="tel:+17205951706">Call 720-595-1706</a>
+  <p>Caleb Aex, founder, Spokane, WA<br><a href="mailto:CEO@AexMeridian.com">CEO@AexMeridian.com</a></p>
+</section>
+<script src="hero.js"></script>
+</body>
+</html>

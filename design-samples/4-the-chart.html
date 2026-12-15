@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample 4: The Chart</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=EB+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --water:#d6e8ee; --shoal:#b4d6e2; --deep:#0f2a3c; --land:#eeddA0; --magenta:#a5165c; }
+body { font: 17px/1.55 Overpass, system-ui, sans-serif; color: var(--deep); background-color: var(--water);
+  background-image: linear-gradient(rgba(15,42,60,.11) 1px, transparent 1px), linear-gradient(90deg, rgba(15,42,60,.11) 1px, transparent 1px); background-size: 160px 160px; }
+.wrap { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.btn { display: inline-block; background: var(--magenta); color: #fff; font-weight: 800; text-decoration: none; padding: 14px 24px; white-space: nowrap; }
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px clamp(16px,3vw,40px); font-weight: 800; font-size: 19px; }
+/* Chart neatline: the alternating degree bar that frames a real chart */
+.neat { margin: 0 clamp(12px,3vw,40px); padding: 10px; border: 1.5px solid var(--deep); background: repeating-linear-gradient(90deg, var(--deep) 0 40px, #fff 40px 80px) top/100% 10px no-repeat, repeating-linear-gradient(90deg, #fff 0 40px, var(--deep) 40px 80px) bottom/100% 10px no-repeat, repeating-linear-gradient(var(--deep) 0 40px, #fff 40px 80px) left/10px 100% no-repeat, repeating-linear-gradient(#fff 0 40px, var(--deep) 40px 80px) right/10px 100% no-repeat; }
+.hero { min-height: max(calc(100vh - 110px), 620px); color: #fff; display: flex; align-items: flex-end; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 45%, rgba(6,18,30,.9)); }
+/* The meridian itself, running through the light's vanishing point */
+.line { position: absolute; top: 0; bottom: 45%; left: 50%; border-left: 1.5px dashed rgba(255,255,255,.75); pointer-events: none; }
+.line span { position: absolute; top: 24px; left: 12px; white-space: nowrap; font-size: 14px; }
+.hero .in { position: relative; padding: clamp(20px,4vw,48px); width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; }
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -.025em; max-width: 16ch; font-weight: 800; }
+.hero p { margin-top: 14px; max-width: 46ch; }
+.water { font-family: "EB Garamond", serif; font-style: italic; font-weight: 500; }
+h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.08; letter-spacing: -.02em; font-weight: 800; }
+section { padding: 112px 0 0; }
+.sub { font-size: 24px; margin-top: 8px; }
+.course { position: relative; height: 520px; margin-top: 40px; }
+.course svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wp { position: absolute; width: 27%; background: #fff; border: 1.5px solid var(--deep); padding: 18px; }
+.wp h3 { font-size: 21px; line-height: 1.2; margin-bottom: 6px; }
+.wp::before { content: ""; position: absolute; width: 18px; height: 18px; border: 3px solid var(--magenta); border-radius: 50%; background: #fff; top: -38px; left: calc(50% - 9px); }
+.w1 { left: 0; top: 330px; } .w2 { left: 36.5%; top: 190px; } .w3 { left: 73%; top: 60px; }
+.legend { margin-top: 40px; background: #fff; border: 1.5px solid var(--deep); outline: 1.5px solid var(--deep); outline-offset: 5px; }
+.legend li { display: grid; grid-template-columns: 64px 1fr auto; gap: 20px; align-items: center; padding: 24px; border-bottom: 1px solid var(--shoal); }
+.legend li:last-child { border: 0; }
+.legend svg { width: 44px; height: 44px; fill: none; stroke: var(--magenta); stroke-width: 2.5; }
+.legend h3 { font-size: 22px; }
+.price { text-align: right; font-weight: 800; font-size: 24px; white-space: nowrap; }
+.price small { display: block; font-weight: 400; font-size: 14px; }
+.routes { margin-top: 32px; }
+.routes th, .routes td { padding: 16px; border: 1px solid var(--deep); background: #fff; }
+.routes .us { background: var(--land); font-weight: 800; }
+.end { margin-top: 128px; background: var(--land); border-top: 3px solid var(--deep); padding: 80px 0; }
+.end .wrap { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; align-items: center; }
+.end p { margin: 12px 0 24px; max-width: 50ch; }
+@media (max-width: 800px) {
+  nav .btn, .course svg, .line span { display: none; }
+  .course { height: auto; display: grid; gap: 48px; margin-top: 64px; }
+  .wp { position: relative; width: auto; left: 0; top: 0; }
+  .legend li { grid-template-columns: 44px 1fr; }
+  .price { grid-column: 2; text-align: left; }
+  .routes th, .routes td { padding: 8px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<nav><span>Aex Meridian</span><a class="btn" href="#demo">Get your free demo</a></nav>
+<div class="neat">
+  <header class="hero" data-hero>
+    <div class="hv"></div><div class="shade"></div>
+    <div class="line" aria-hidden="true"><span>117° 25′ W, Spokane</span></div>
+    <div class="in">
+      <div><h1>A straight line from missed call to booked job.</h1>
+      <p>AI agents and the websites they run from, built by one person in Spokane. You see yours working before you pay.</p></div>
+      <a class="btn" href="#demo">Get your free demo</a>
+    </div>
+  </header>
+</div>
+
+<section><div class="wrap">
+  <h2>The course from hello to launch</h2>
+  <p class="water sub">Three waypoints, and the first one costs you nothing.</p>
+  <div class="course">
+    <svg viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"><path d="M135 301 L500 161 L865 31" fill="none" stroke="#a5165c" stroke-width="2.5" stroke-dasharray="10 7" vector-effect="non-scaling-stroke"/></svg>
+    <div class="wp w1"><h3>I build it first</h3><p>A real, working version for your business. No meeting required.</p></div>
+    <div class="wp w2"><h3>You take a look</h3><p>Like it and it launches on your domain, with the $500 setup due then. Don't, and you owe nothing.</p></div>
+    <div class="wp w3"><h3>I keep it running</h3><p>Month to month. Cancel any time.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Legend</h2>
+  <p class="water sub">What each thing on your chart does, and what it costs.</p>
+  <ul class="legend">
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="4"/><circle cx="22" cy="22" r="11"/><circle cx="22" cy="22" r="19"/></svg><div><h3>AI Voice Receptionist</h3><p>Answers your phone day and night, books the job, texts back missed calls.</p></div><p class="price">$300–$450<small>a month, $500 setup</small></p></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 40 L40 4 M22 4 H40 V22"/></svg><div><h3>Speed-to-Lead Agent</h3><p>Replies to a new lead in minutes and follows up until they answer.</p></div><p class="price">$200–$350<small>a month, $500 setup</small></p></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 7 H39 V31 H20 L10 40 V31 H5 Z"/></svg><div><h3>Website Chat Agent</h3><p>Qualifies visitors on your site and sends you the hot leads.</p></div><p class="price">$150–$250<small>a month, $500 setup</small></p></li>
+    <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 8 H39 V36 H5 Z M5 16 H39"/></svg><div><h3>Website</h3><p>Up to 5 pages, hosting and 20 minutes of edits a month.</p></div><p class="price">$35<small>a month, $500 setup</small></p></li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Other routes</h2>
+  <table class="routes">
+    <thead><tr><th></th><th scope="col">Yourself</th><th scope="col">Web agency</th><th scope="col" class="us">Aex Meridian</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">To launch</th><td>$0, but your time</td><td>$2,000–$10,000+</td><td class="us">$500</td></tr>
+      <tr><th scope="row">How long</th><td>Weeks to months</td><td>Weeks to months</td><td class="us">Days</td></tr>
+      <tr><th scope="row">When it breaks</th><td>You fix it</td><td>Depends on the contract</td><td class="us">One person, same day</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<div class="end" id="demo"><div class="wrap">
+  <div><h2>Tell me where you are.</h2><p>Send your business name and what a missed call costs you. I'll build something you can look at.</p></div>
+  <div><a class="btn" href="tel:+17205951706">Call 720-595-1706</a><p><a href="mailto:CEO@AexMeridian.com">CEO@AexMeridian.com</a></p></div>
+</div></div>
+<script src="hero.js"></script>
+</body>
+</html>
